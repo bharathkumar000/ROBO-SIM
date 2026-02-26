@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<robot name="ultimate_robot_chassis">
+
+  <!-- Materials -->
+  <material name="carbon_fiber">
+    <color rgba="0.1 0.1 0.1 1"/>
+  </material>
+  <material name="aluminum">
+    <color rgba="0.75 0.75 0.75 1"/>
+  </material>
+  <material name="orange_highlights">
+    <color rgba="1.0 0.5 0.0 1"/>
+  </material>
+
+  <!-- Base Link (Chassis) -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.3 0.25 0.08"/>
+      </geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.3 0.25 0.08"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.03"/>
+    </inertial>
+  </link>
+
+  <!-- Front Wedge (Sumo Mode) -->
+  <link name="wedge">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/wedge.obj" scale="1 1 1"/>
+      </geometry>
+      <material name="aluminum"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.05 0.25 0.02"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_to_wedge" type="fixed">
+    <parent link="base_link"/>
+    <child link="wedge"/>
+    <origin xyz="0.15 0 -0.03" rpy="0 0.5 0"/>
+  </joint>
+
+  <!-- Wheels -->
+  <macro name="wheel" params="prefix x_reflect y_reflect">
+    <link name="${prefix}_wheel">
+      <visual>
+        <geometry>
+          <cylinder radius="0.04" length="0.03"/>
+        </geometry>
+        <material name="orange_highlights"/>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.04" length="0.03"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.2"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0002"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel"/>
+      <origin xyz="${x_reflect*0.1} ${y_reflect*0.14} -0.02" rpy="1.5708 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </macro>
+
+  <wheel prefix="front_left" x_reflect="1" y_reflect="1"/>
+  <wheel prefix="front_right" x_reflect="1" y_reflect="-1"/>
+  <wheel prefix="back_left" x_reflect="-1" y_reflect="1"/>
+  <wheel prefix="back_right" x_reflect="-1" y_reflect="-1"/>
+
+  <!-- Sensor points (Virtual links for simulation offset) -->
+  <link name="ultrasonic_mount">
+    <visual>
+      <geometry><box size="0.01 0.03 0.02"/></geometry>
+      <material name="aluminum"/>
+    </visual>
+  </link>
+
+  <joint name="base_to_ultrasonic" type="fixed">
+    <parent link="base_link"/>
+    <child link="ultrasonic_mount"/>
+    <origin xyz="0.15 0 0.04" rpy="0 0 0"/>
+  </joint>
+
+</robot>

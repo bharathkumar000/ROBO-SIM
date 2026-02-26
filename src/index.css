@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  background-color: #050505;
+  color: white;
+  --robot-blue: #00d2ff;
+  --robot-orange: #ff9000;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+}
+
+/* Base HUD Animations */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    filter: brightness(1) blur(2px);
+  }
+
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.5) blur(4px);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+/* Custom Utilities */
+.glass-panel {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.9);
+}
+
+.neon-blue-border {
+  border: 2px solid var(--robot-blue);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3), inset 0 0 10px rgba(0, 210, 255, 0.1);
+}
+
+.neon-orange-border {
+  border: 2px solid var(--robot-orange);
+  box-shadow: 0 0 20px rgba(255, 144, 0, 0.3), inset 0 0 10px rgba(255, 144, 0, 0.1);
+}
+
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: grid-move 20s linear infinite;
+}
+
+.joystick-track {
+  background: radial-gradient(circle at center, #1a1a24 0%, #08080a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 1), inset 0 0 20px rgba(0, 0, 0, 1);
+}
+
+.joystick-handle {
+  background: linear-gradient(135deg, #2a2a2f 0%, #0a0a0c 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 210, 255, 0.2);
+}
+
+.sensor-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sensor-dot.active {
+  background: var(--robot-blue);
+  box-shadow: 0 0 20px var(--robot-blue), 0 0 40px var(--robot-blue);
+  transform: scale(1.2);
+}
+
+.sensor-dot.inactive {
+  background: #1a1a1f;
+}
+
+.hud-text {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.animate-scan-line {
+  animation: scan 4s linear infinite;
+}
+
+.wheel-tread {
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.05) 5px,
+      rgba(255, 255, 255, 0.05) 10px);
+}
